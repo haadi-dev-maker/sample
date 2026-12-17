@@ -3,48 +3,552 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HD Developers</title>
+  <title>Haadi — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-2: #12121a;
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #e8e8ef;
+      --muted: #9a9ab0;
+      --accent: #7c5cff;
+      --accent-2: #00d9ff;
+      --accent-3: #ff4d8d;
+      --radius: 18px;
+      --max: 1100px;
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(600px 400px at 15% 10%, rgba(124, 92, 255, 0.18), transparent 60%),
+        radial-gradient(650px 450px at 85% 25%, rgba(0, 217, 255, 0.12), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(255, 77, 141, 0.10), transparent 60%);
+      pointer-events: none;
+    }
+
+    .container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 10, 15, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-      color: #fff;
-      text-align: center;
-      padding: 24px;
+      justify-content: space-between;
+      height: 68px;
     }
-    .card {
-      max-width: 600px;
-      padding: 48px 36px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
     }
-    h1 { font-size: 2.4rem; margin-bottom: 14px; }
-    p { font-size: 1.05rem; opacity: 0.85; line-height: 1.6; }
-    .badge {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 8px 18px;
+    .logo span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 110px 0 90px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: #0a84ff;
-      font-size: 0.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22e07a;
+      box-shadow: 0 0 10px #22e07a;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    h1 .grad {
+      background: linear-gradient(110deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 480px;
+      margin-bottom: 34px;
+    }
+    .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 12px;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(110deg, var(--accent), #5b7cff);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(124, 92, 255, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124, 92, 255, 0.5); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); transform: translateY(-2px); }
+
+    .code-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      transform: rotate(1.2deg);
+      transition: transform 0.3s;
+    }
+    .code-card:hover { transform: rotate(0deg) translateY(-4px); }
+    .code-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl:nth-child(1) { background: #ff5f57; }
+    .tl:nth-child(2) { background: #febc2e; }
+    .tl:nth-child(3) { background: #28c840; }
+    .code-top span {
+      margin-left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    pre {
+      padding: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+    .k { color: #c792ea; }
+    .s { color: #c3e88d; }
+    .f { color: #82aaff; }
+    .p { color: #f78c6c; }
+    .c { color: #5c6370; }
+
+    section { padding: 70px 0; }
+    .sec-head { margin-bottom: 44px; }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 16px; }
+    .about-text strong { color: var(--text); }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(110deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .skill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .skill:hover { transform: translateY(-3px); border-color: rgba(124, 92, 255, 0.6); }
+    .skill .ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.25), rgba(0, 217, 255, 0.2));
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .proj {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .proj::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .proj:hover {
+      transform: translateY(-5px);
+      border-color: rgba(124, 92, 255, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .proj:hover::before { opacity: 1; }
+    .proj-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+    .proj h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .proj p { color: var(--muted); font-size: 0.93rem; flex: 1; margin-bottom: 18px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.15);
+      color: #b8a5ff;
+      border: 1px solid rgba(124, 92, 255, 0.3);
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px 200px at 50% 0%, rgba(124, 92, 255, 0.2), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-box h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .contact-box p { color: var(--muted); max-width: 440px; margin: 0 auto 32px; position: relative; }
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .social a:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: rgba(124, 92, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0 60px; gap: 44px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .code-card { transform: none; }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .contact-box { padding: 40px 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>HD Developers</h1>
-    <p>Ye site ab live hai! Vercel deployment ka issue fix ho gaya hai — ab root par proper <code>index.html</code> file hai.</p>
-    <span class="badge">Deployed on Vercel</span>
-  </div>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#top" class="logo">H<span>D</span></a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container" id="top">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> Available for freelance work</div>
+      <h1>Hi, I'm <span class="grad">Haadi</span><br />Web Developer</h1>
+      <p>I build fast, modern and responsive websites that look great on every screen — from landing pages to full web applications.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-top">
+        <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+        <span>developer.js</span>
+      </div>
+      <pre><code><span class="c">// who am i</span>
+<span class="k">const</span> <span class="f">dev</span> = {
+  <span class="p">name</span>: <span class="s">"Haadi"</span>,
+  <span class="p">role</span>: <span class="s">"Web Developer"</span>,
+  <span class="p">skills</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>],
+  <span class="p">focus</span>: <span class="s">"clean & fast UI"</span>,
+  <span class="p">available</span>: <span class="k">true</span>
+};
+
+<span class="f">console</span>.<span class="f">log</span>(<span class="s">"Building the web ✨"</span>);</code></pre>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">01 — About</div>
+        <h2>A little about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm a <strong>web developer</strong> who loves turning ideas into clean, functional websites. I enjoy crafting user interfaces that are simple to use and pleasing to look at.</p>
+          <p>From the first wireframe to the final deploy, I handle the whole process — writing clean code, optimizing for performance, and making sure everything is responsive and accessible.</p>
+          <p>When I'm not coding, I'm usually exploring new design trends or experimenting with side projects.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>10+</b><span>Projects Built</span></div>
+          <div class="stat"><b>2+</b><span>Years Coding</span></div>
+          <div class="stat"><b>100%</b><span>Responsive</span></div>
+          <div class="stat"><b>∞</b><span>Curiosity</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">02 — Skills</div>
+        <h2>Tech I work with</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill"><span class="ico">&lt;/&gt;</span> HTML5</div>
+        <div class="skill"><span class="ico">#</span> CSS3</div>
+        <div class="skill"><span class="ico">JS</span> JavaScript</div>
+        <div class="skill"><span class="ico">⚛</span> React</div>
+        <div class="skill"><span class="ico">▲</span> Next.js</div>
+        <div class="skill"><span class="ico">⇄</span> REST APIs</div>
+        <div class="skill"><span class="ico">⌥</span> Git &amp; GitHub</div>
+        <div class="skill"><span class="ico">◈</span> Tailwind CSS</div>
+        <div class="skill"><span class="ico">✦</span> Vercel</div>
+        <div class="skill"><span class="ico">◎</span> Responsive UI</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">03 — Projects</div>
+        <h2>Selected work</h2>
+      </div>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-num">// 01</div>
+          <h3>Portfolio Website</h3>
+          <p>A modern dark-themed personal portfolio built with semantic HTML, responsive CSS and smooth scroll animations.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <div class="proj">
+          <div class="proj-num">// 02</div>
+          <h3>Landing Page</h3>
+          <p>High-converting product landing page with hero section, feature grid and call-to-action — deployed on Vercel.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Vercel</span></div>
+        </div>
+        <div class="proj">
+          <div class="proj-num">// 03</div>
+          <h3>Web App UI</h3>
+          <p>Interactive dashboard UI featuring clean components, dark mode and data visualization cards.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">API</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <h2>Let's work together</h2>
+        <p>Have a project in mind or just want to say hi? I'm always open to new opportunities and collaborations.</p>
+        <div class="btn-row" style="justify-content: center;">
+          <a href="mailto:haadi@example.com" class="btn btn-primary">Send an Email ✉</a>
+        </div>
+        <div class="social">
+          <a href="#" title="GitHub">GH</a>
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Twitter">X</a>
+          <a href="#" title="Instagram">IG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 Haadi — Built with ❤ &amp; deployed on Vercel
+    </div>
+  </footer>
+
 </body>
 </html>
